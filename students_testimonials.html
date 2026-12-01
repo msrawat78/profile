@@ -1,0 +1,124 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.gr{background:#F6F9FF;padding:36px 0 28px;overflow:hidden;font-family:'Space Grotesk',sans-serif}
+.gr-head{display:flex;align-items:center;gap:14px;padding:0 40px 20px;flex-wrap:wrap}
+.gr-badge{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #C8D4E8;padding:6px 14px}
+.gr-badge-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8494AD}
+.gr-score{display:flex;align-items:center;gap:8px;margin-left:auto}
+.gr-num{font-size:26px;font-weight:700;color:#0D1628}
+.gr-count{font-family:'JetBrains Mono',monospace;font-size:10px;color:#8494AD;letter-spacing:.1em}
+.gr-rule{width:40px;height:2px;background:#0055FF;margin:0 40px 20px}
+.gr-viewport{overflow:hidden;width:100%;position:relative}
+.gr-viewport::before,.gr-viewport::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
+.gr-viewport::before{left:0;background:linear-gradient(to right,#F6F9FF,transparent)}
+.gr-viewport::after{right:0;background:linear-gradient(to left,#F6F9FF,transparent)}
+.gr-track{display:flex;gap:16px;padding:4px 40px 12px;width:max-content}
+.gr-card{background:#fff;border:1px solid #C8D4E8;padding:20px;width:272px;flex-shrink:0;position:relative;transition:border-color .2s}
+.gr-card:hover{border-color:#0055FF}
+.gr-cx{position:absolute;width:9px;height:9px;pointer-events:none}
+.gr-cx svg{display:block}
+.tl{top:5px;left:5px}.tr{top:5px;right:5px;transform:scaleX(-1)}.bl{bottom:5px;left:5px;transform:scaleY(-1)}.br{bottom:5px;right:5px;transform:scale(-1,-1)}
+.gr-top{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.gr-av{width:36px;height:36px;border-radius:50%;background:#E8F0FF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#0055FF;flex-shrink:0;overflow:hidden}
+.gr-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.gr-name{font-weight:600;font-size:12.5px;color:#0D1628;line-height:1.2}
+.gr-date{font-family:'JetBrains Mono',monospace;font-size:9px;color:#8494AD;letter-spacing:.07em;margin-top:2px}
+.gr-stars{display:flex;gap:2px;margin-bottom:9px}
+.gr-txt{font-size:12px;color:#3A4560;line-height:1.6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.gr-foot{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding:14px 40px 0;border-top:1px solid #EBF0F8}
+.gr-brand{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8494AD}
+.gr-brand b{color:#0055FF;margin-right:5px}
+.gr-tag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#8494AD}
+</style>
+
+<div class="gr" id="gr">
+  <div class="gr-head">
+    <div class="gr-badge">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z" fill="#34A853"/><path d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/></svg>
+      <span class="gr-badge-label">Google Reviews</span>
+    </div>
+    <div class="gr-score">
+      <span class="gr-num" id="avgN">4.8</span>
+      <div id="avgS"></div>
+      <span class="gr-count">40 reviews</span>
+    </div>
+  </div>
+  <div class="gr-rule"></div>
+  <div class="gr-viewport"><div class="gr-track" id="track"></div></div>
+  <div class="gr-foot">
+    <div class="gr-brand"><b>●</b>Klaymatrix Data Labs</div>
+    <div class="gr-tag">Verified Google Reviews</div>
+  </div>
+</div>
+
+<script>
+const R=[
+  {name:"Chetna Joshi",initials:"CJ",img:"https://lh3.googleusercontent.com/a-/ALV-UjWMhrEHDqqgG90LWz7Afqzh1TAJbGHVtcnvOhwNti12AnwEKp8=s120-c-rp-mo-br100",rating:5,date:"Oct 2025",text:"A great session by Mr. Manvirender Rawat. He provided an excellent training on PowerBI, explaining all the concepts and demonstrating each step. Thanks Klaymatrix team."},
+  {name:"Virendra Bhadana",initials:"VB",img:"https://lh3.googleusercontent.com/a/ACg8ocKdKd7H5CkKz16lHDSzXjuUFG5AZbVUzMw8juaGcAGqQqLd4A=s120-c-rp-mo-br100",rating:5,date:"Oct 2025",text:"Very good workshop. Learning based on practical examples."},
+  {name:"Monika Shukla",initials:"MS",img:"https://lh3.googleusercontent.com/a-/ALV-UjUTWGTZnj5f_qNsyDmhR5dl4qFy_APWr408pl3Wgzlf_HUl9xYA=s120-c-rp-mo-br100",rating:5,date:"Feb 2025",text:"The session provided by Klaymatrix is really helpful and interactive. This helped to first build a basic foundation before progressing into advanced learning. Thanks for helping through the process."},
+  {name:"Prathap Gorlu",initials:"PG",img:"https://lh3.googleusercontent.com/a-/ALV-UjXsaxdmJVw6HI7z7QsDSvYi5SKsFZpkX2clX9v28nKwfAcqSAkq7w=s120-c-rp-ba4-br100",rating:5,date:"Feb 2024",text:"The session was very informative and helpful."},
+  {name:"Ranit Paul",initials:"RP",img:"https://lh3.googleusercontent.com/a-/ALV-UjUTftDN5wLkReoSY2Vfa1gmVjMAWgd-g1mu4n7aLDDBQYcYsTtq=s120-c-rp-mo-ba4-br100",rating:5,date:"Feb 2024",text:"Excellent training and guidance throughout the course."},
+  {name:"Nitin Gautam",initials:"NG",img:"https://lh3.googleusercontent.com/a-/ALV-UjUq2HgmHd-9-WR7pBuKssYBFgx5ES7NnXo-qv3k8S8mf9heH3Tl=s120-c-rp-mo-br100",rating:5,date:"Jan 2024",text:"It was nice to learn with Klaymatrix. The teaching approach is very student-friendly."},
+  {name:"Pankaj Ombase",initials:"PO",img:"https://lh3.googleusercontent.com/a-/ALV-UjVQp6gbE25oE3rTte0PqKKpxPcglOaEXB0375MTdMhelLYxu603=s120-c-rp-mo-br100",rating:5,date:"Jan 2024",text:"Good platform for new learners. Concepts explained very clearly."},
+  {name:"b Neelima",initials:"BN",img:"https://lh3.googleusercontent.com/a-/ALV-UjUrS1f8saxE0W_x2KOPfy1B2712wpCuMj7mG-FUBFwhJFPPa1v0=s120-c-rp-mo-br100",rating:5,date:"Mar 2023",text:"Much informative session. Great experience of learning."},
+  {name:"Vishal Vashishtha",initials:"VV",img:"https://lh3.googleusercontent.com/a-/ALV-UjWeMkyN-60TijuSkwGrOuFt95HxRhvCaZhj1r1rViwAh0VOviWl=s120-c-rp-mo-ba3-br100",rating:5,date:"Mar 2023",text:"Very informative session. Enjoyed a lot to learn Power BI, MS Excel, professional dashboards designing and more."},
+  {name:"Amit Nakhe",initials:"AN",img:"https://lh3.googleusercontent.com/a/ACg8ocJOnDLaUrKI1na4WDbjOCKV6OJWGJ7H3T8fVvY9NKyJ9pkgZb0=s120-c-rp-mo-br100",rating:5,date:"Mar 2023",text:"Content and delivery of all sessions was very good. It allows you to understand Data Analytics functions to the most granular detail and applicability to enhance Business Intelligence."},
+  {name:"Kaushal Patel",initials:"KP",img:"https://lh3.googleusercontent.com/a-/ALV-UjXwT4UVtTa8ywDmbpWpJgexStg9tGxhKegz1HZZdbVS4Sb9YJ4=s120-c-rp-mo-br100",rating:5,date:"Jan 2023",text:"Starting from scratch, a very well detailed session of Python by Manvirender Singh Sir."},
+  {name:"Saba Shaikh",initials:"SS",img:"https://lh3.googleusercontent.com/a-/ALV-UjXp0Mi75aBE8SDNhs1e3Rp3oVqY--IW3Qko-rLP9XNXCRyY01nY=s120-c-rp-mo-br100",rating:4,date:"Jan 2023",text:"The Klaymatrix session by Manvirender Sir gave us great knowledge about Python. Lots of things to learn from this session."},
+  {name:"Netra Patil",initials:"NP",img:"https://lh3.googleusercontent.com/a-/ALV-UjWJfm5jwv-8caboqsNJgoIVPxIkntlfmK9SKDjcfxPnDD6QZo_n=s120-c-rp-mo-ba4-br100",rating:5,date:"Jan 2023",text:"Very innovative session. Learned a lot about Python and its libraries. Would recommend conducting offline lectures for students in Mumbai."},
+  {name:"Mihir Damania",initials:"MD",img:"https://lh3.googleusercontent.com/a/ACg8ocL00jo0LtEz1wym-u1u3JnZ8e_bfkCeHZsG-Tad3AtwrG0R=s120-c-rp-mo-br100",rating:5,date:"Jan 2023",text:"Enjoyed our session of Python by Manvirender Sir. Well structured and easy to follow."},
+  {name:"Gautam Bhan",initials:"GB",img:"https://lh3.googleusercontent.com/a/ACg8ocJi4VT50ELXEwAlkqObfXpD-yBnnHotxWMTM9t8CEknQ3WU34M=s120-c-rp-mo-ba3-br100",rating:5,date:"Jul 2022",text:"I undertook this course from Klaymatrix — the best decision of my professional career. I am deeply grateful to Mr. Manvirender Rawat for teaching visual data analytics in such simple terms. I strongly recommend this to all professionals who want to upskill."},
+  {name:"Satyam",initials:"S",img:"https://lh3.googleusercontent.com/a-/ALV-UjXnlhDc2m4OVFIap7t0OuSLKWOJep0dbryuVmYjoV38a_tatm6nXQ=s120-c-rp-mo-br100",rating:5,date:"Jul 2022",text:"Good experience learning Excel and Tableau. Even with a non-technical background, Sir made it simpler. The project at the end helped create great data visualizations. Overall a very well structured course."},
+  {name:"Akhilesh Thapliyal",initials:"AT",img:"https://lh3.googleusercontent.com/a/ACg8ocJ4pExRYIf1_bMhmE52rv3iTh9BFrYo4o94aUqdmcm2Gn2Xig=s120-c-rp-mo-br100",rating:5,date:"Jun 2022",text:"Wonderful coach and mentor. Teaches in a comfortable way suited for all levels — beginner to proficient."},
+  {name:"Sahithya Konasala",initials:"SK",img:"https://lh3.googleusercontent.com/a/ACg8ocLLvdUd95pFtrUUvMRtBdkhKZ649X1wuh4YK3MOTvvD4ieXIw=s120-c-rp-mo-br100",rating:5,date:"Jun 2022",text:"One of the best platforms to learn data analytics from scratch. Learning through practical projects with guidance from faculty helped a lot in developing proficiency."},
+  {name:"Rohit Prashar",initials:"RP",img:"https://lh3.googleusercontent.com/a-/ALV-UjVqOJfJvVsCY-ixvNd0xzCa0h4ee4YyygLgK7NbgljkT9Di7WofPA=s120-c-rp-mo-br100",rating:5,date:"Jun 2022",text:"After this course I have good foundations of Data Analysis. All thanks to Manvirender Rawat Sir."},
+  {name:"Javed Khan",initials:"JK",img:"https://lh3.googleusercontent.com/a-/ALV-UjUFVqIJpHm65GxPUMVO5uO7YVxQ5QSJZ_Z9-QTrQO8nOMji7EaogQ=s120-c-rp-mo-br100",rating:5,date:"Jun 2022",text:"Amazing experience of learning. Sir really helped me understand not only the course material but guided me towards different fields and my area of expertise. The course is a complete package."},
+  {name:"Vividha Joshi",initials:"VJ",img:"https://lh3.googleusercontent.com/a/ACg8ocLb49g0ce_RpWQCTjx0BkT_vhIqG5WcNZu9PerTd21zFHrnhUMf=s120-c-rp-mo-br100",rating:4,date:"Jan 2023",text:"Great experience overall at Klaymatrix."},
+  {name:"Prince Dodia",initials:"PD",img:"https://lh3.googleusercontent.com/a-/ALV-UjVHtLyWcIuWzrXNEIgVVUHZTXQkb1m9DoTRiMROhR9C1XieKSKo=s120-c-rp-mo-br100",rating:4,date:"Feb 2024",text:"Good to learn new things here. Picked up valuable skills."}
+];
+
+const cx=`<svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M0 9V0H9" stroke="#0055FF" stroke-width="1.5"/></svg>`;
+
+function stars(n,sz=12){return Array.from({length:5},(_,i)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="${i<n?'#FFB300':'#C8D4E8'}"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`).join('')}
+
+function card(r){
+  const av=r.img
+    ?`<div class="gr-av"><img src="${r.img}" alt="${r.initials}" loading="lazy" onerror="this.parentNode.innerHTML='${r.initials}'"></div>`
+    :`<div class="gr-av">${r.initials}</div>`;
+  return `<div class="gr-card">
+    <div class="gr-cx tl">${cx}</div><div class="gr-cx tr">${cx}</div>
+    <div class="gr-cx bl">${cx}</div><div class="gr-cx br">${cx}</div>
+    <div class="gr-top">${av}<div><div class="gr-name">${r.name}</div><div class="gr-date">${r.date}</div></div></div>
+    <div class="gr-stars">${stars(r.rating)}</div>
+    <div class="gr-txt">${r.text}</div>
+  </div>`;
+}
+
+const track=document.getElementById('track');
+track.innerHTML=R.map(card).join('');
+const clone=track.innerHTML;
+track.innerHTML+=clone;
+
+document.getElementById('avgS').innerHTML=stars(5,15);
+
+const CARD_W=272+16;
+const totalW=R.length*CARD_W;
+let pos=0,raf,paused=false,last=null;
+
+function step(ts){
+  if(last===null)last=ts;
+  const dt=ts-last;last=ts;
+  if(!paused){
+    pos+=dt*0.04;
+    if(pos>=totalW)pos-=totalW;
+    track.style.transform=`translateX(-${pos}px)`;
+  }
+  raf=requestAnimationFrame(step);
+}
+
+track.addEventListener('mouseenter',()=>paused=true);
+track.addEventListener('mouseleave',()=>{paused=false;last=null});
+requestAnimationFrame(step);
+</script>

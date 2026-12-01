@@ -34,7 +34,7 @@
   <!-- Favicon -->
   <link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon">
 </head>
-<body data-theme="dark">
+<body data-theme="light">
 
   <!-- ============================================
        HEADER & NAVIGATION
@@ -51,6 +51,7 @@
       <ul class="nav__links" id="nav-links" role="menubar">
         <!-- JS populates navigation links from SITE_DATA.nav -->
       </ul>
+      <a class="nav__deck" href="https://tally.so/r/31YOQl" target="_blank" rel="noopener noreferrer">Talk to Me <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
@@ -64,10 +65,35 @@
         <div class="hero__content">
           <span class="hero__label" id="hero-title"></span>
           <h1 class="hero__headline" id="hero-headline"></h1>
-          <p class="hero__name" id="hero-name"></p>
           <p class="hero__subtext" id="hero-subtext"></p>
           <div class="hero__actions" id="hero-cta">
             <!-- JS populates CTA buttons -->
+          </div>
+        </div>
+        <figure class="hero__visual">
+          <img src="assets/images/hero%20image/msr2.jpeg" alt="Manvirender Singh Rawat">
+          <figcaption><strong>Manvirender Singh Rawat</strong><span>MBA · B.Tech | 18+ Yrs Practitioner | 10,000+ Trained | Founder, Klaymatrix</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="client-logos" aria-label="Organizations and institutions represented in training experience" data-github-repo="msraw78/profile">
+      <div class="container">
+        <p class="client-logos__eyebrow">Rooms &amp; institutions I've taught and advised</p>
+      </div>
+      <div class="client-logos__viewport" role="region" aria-label="Client and institution logos">
+        <div class="client-logos__track" id="client-logo-track">
+          <div class="client-logos__set" id="client-logo-set">
+            <div class="client-logo"><img src="client%20logo/acuris_mergermkts-logo.png" alt="Acuris MergerMarket logo"></div>
+            <div class="client-logo"><img src="client%20logo/amity.jpg" alt="Amity logo"></div>
+            <div class="client-logo"><img src="client%20logo/EY2.jpg" alt="EY logo"></div>
+            <div class="client-logo"><img src="client%20logo/msc-compressor.png" alt="MicroSave Consulting logo"></div>
+            <div class="client-logo"><img src="client%20logo/mumbai_univ_logo.png" alt="University of Mumbai logo"></div>
+            <div class="client-logo"><img src="client%20logo/orats.png" alt="ORATS logo"></div>
+            <div class="client-logo"><img src="client%20logo/scmhrd.jpg" alt="SCMHRD logo"></div>
+            <div class="client-logo"><img src="client%20logo/tiss-compressor.png" alt="TISS logo"></div>
+            <div class="client-logo"><img src="client%20logo/vos.png" alt="VOS logo"></div>
+            <div class="client-logo"><img src="client%20logo/WHO_logo.png" alt="World Health Organization logo"></div>
           </div>
         </div>
       </div>
@@ -75,24 +101,49 @@
 
     <section class="solution-finder" aria-labelledby="solution-finder-title">
       <div class="container solution-finder__inner">
-        <div class="solution-finder__intro"><span class="showcase-eyebrow">Find your starting point</span><h2 id="solution-finder-title">What brings you here?</h2><p>Choose your context and priority to surface the most relevant ways to work together.</p></div>
+        <div class="solution-finder__intro"><span class="showcase-eyebrow">Two ways to work together</span><h2 id="solution-finder-title">What brings you here?</h2><p>Choose advisory for fractional data leadership or a one-week architecture audit, or corporate training for customized AI bootcamps, workshops, and cohort-based upskilling.</p></div>
         <div class="solution-finder__filters" aria-label="Filter services and projects">
           <div class="filter-group" role="group" aria-label="I am a">
             <span class="filter-group__label">I am a…</span>
             <button class="filter-chip is-active" type="button" data-filter-group="audience" data-filter-value="all" aria-pressed="true">Anyone</button>
             <button class="filter-chip" type="button" data-filter-group="audience" data-filter-value="startup" aria-pressed="false">Startup founder</button>
             <button class="filter-chip" type="button" data-filter-group="audience" data-filter-value="enterprise" aria-pressed="false">Enterprise leader</button>
+            <button class="filter-chip" type="button" data-filter-group="audience" data-filter-value="hr" aria-pressed="false">HR / L&amp;D leader</button>
             <button class="filter-chip" type="button" data-filter-group="audience" data-filter-value="technical" aria-pressed="false">Technical team</button>
           </div>
           <div class="filter-group" role="group" aria-label="Looking for">
             <span class="filter-group__label">I’m looking for…</span>
             <button class="filter-chip is-active" type="button" data-filter-group="solution" data-filter-value="all" aria-pressed="true">Anything</button>
-            <button class="filter-chip" type="button" data-filter-group="solution" data-filter-value="ai" aria-pressed="false">AI &amp; automation</button>
-            <button class="filter-chip" type="button" data-filter-group="solution" data-filter-value="analytics" aria-pressed="false">Data analytics</button>
-            <button class="filter-chip" type="button" data-filter-group="solution" data-filter-value="training" aria-pressed="false">Corporate training</button>
+            <button class="filter-chip" type="button" data-filter-group="solution" data-filter-value="advisory" aria-pressed="false">Track A · Advisory: fractional data leadership / 1-week audit</button>
+            <button class="filter-chip" type="button" data-filter-group="solution" data-filter-value="training" aria-pressed="false">Track B · Corporate training: AI bootcamps / workshops / cohorts</button>
           </div>
         </div>
         <p class="solution-finder__status" id="solution-finder-status" aria-live="polite">Showing all services, training and projects</p>
+      </div>
+    </section>
+
+    <section id="partners" class="partner-section" aria-labelledby="partners-title">
+      <div class="container">
+        <span class="page-kicker page-kicker--light">Who I partner with</span>
+        <h2 id="partners-title">How I work with teams and institutions.</h2>
+        <p class="partner-section__intro">Every engagement is led directly by me — shaped around your learners' actual day-to-day work.</p>
+        <div class="partner-grid">
+          <article class="partner-card"><span class="partner-card__icon" aria-hidden="true">⌘</span><h3>Training &amp; enablement partners</h3><p>I co-deliver specialized modules and customized tracks alongside partner teams.</p><span class="partner-tag">Flexible delivery</span></article>
+          <article class="partner-card"><span class="partner-card__icon" aria-hidden="true">▱</span><h3>Schools &amp; academic institutions</h3><p>I teach applied analytics, AI, and structured problem-solving for B-school cohorts and faculty.</p><span class="partner-tag">Curriculum aligned</span></article>
+          <article class="partner-card"><span class="partner-card__icon" aria-hidden="true">▥</span><h3>Corporate L&amp;D teams</h3><p>I run practical upskilling sessions tailored to analysts, managers, and technical teams.</p><span class="partner-tag">Built for the workplace</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" class="section training-approach" aria-labelledby="approach-title">
+      <div class="container">
+        <header class="section__header"><span class="page-kicker">How I approach training</span><h2 class="section__title" id="approach-title">How I run every session — from concept to working output.</h2><p class="section__intro">No slide marathons. I walk through real examples, coach participants hands-on, and tie every concept to a practical task.</p></header>
+        <ol class="approach-steps">
+          <li><span>01</span><strong>Understand</strong><p>I map your team's baseline skills and real business context before day one.</p></li>
+          <li><span>02</span><strong>Demonstrate</strong><p>I demonstrate live workflows step-by-step so learners see how decisions are made.</p></li>
+          <li><span>03</span><strong>Practice</strong><p>Participants build hands-on with guided prompts and realistic datasets.</p></li>
+          <li><span>04</span><strong>Apply</strong><p>Learners leave with a concrete workflow, dashboard, or template they can apply immediately.</p></li>
+        </ol>
       </div>
     </section>
 
@@ -129,6 +180,52 @@
         <div class="training__grid" id="training-grid">
           <!-- JS populates training offering cards -->
         </div>
+        <div class="training__institutions" id="training-institutions" aria-label="Institutional training experience"></div>
+        <div class="training__past" id="training-past" aria-labelledby="training-past-title">
+          <h3 class="training__past-title" id="training-past-title">In the Classroom &amp; Workshop Room</h3>
+          <div class="training__past-grid" id="training-past-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="competencies" class="section competencies-section" aria-labelledby="competencies-title">
+      <div class="container">
+        <header class="section__header"><span class="page-kicker">Core competencies</span><h2 class="section__title" id="competencies-title">Areas I actively practice and teach.</h2><p class="section__intro">Build practical capability across the tools, methods and decisions modern data teams use.</p></header>
+        <div class="competency-grid">
+          <article><h3>AI &amp; LLMs</h3><p>Prompt engineering · LLM workflows · AI-enabled automation</p></article>
+          <article><h3>Business intelligence</h3><p>Power BI · SAP Analytics Cloud · Tableau · KPI dashboards</p></article>
+          <article><h3>Data engineering</h3><p>ETL pipelines · Azure Data Factory · APIs · SQL</p></article>
+          <article><h3>Data science &amp; machine learning</h3><p>Python · statistical analysis · predictive modeling</p></article>
+          <article><h3>Cloud &amp; platforms</h3><p>AWS · Azure · GCP</p></article>
+          <article><h3>Analytics for leaders</h3><p>Data strategy · KPI frameworks · analytics team enablement</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section software-tools-section" aria-labelledby="software-tools-title">
+      <div class="container">
+        <div class="software-tools" data-github-repo="msraw78/profile" data-github-folder="software logos">
+          <div class="software-tools__heading"><span class="page-kicker">Tools &amp; platforms</span><h2 class="section__title" id="software-tools-title">Tools I use and teach hands-on</h2></div>
+          <div class="software-logos" id="software-logo-grid">
+            <div class="software-logo"><img src="software%20logos/claude.svg" alt=""><span>Claude</span></div>
+            <div class="software-logo"><img src="software%20logos/chatgpt.svg" alt=""><span>ChatGPT</span></div>
+            <div class="software-logo"><img src="software%20logos/vs-code-studio.svg" alt=""><span>Visual Studio Code</span></div>
+            <div class="software-logo"><img src="software%20logos/python.svg" alt=""><span>Python</span></div>
+            <div class="software-logo"><img src="software%20logos/powerbi.svg" alt=""><span>Power BI</span></div>
+            <div class="software-logo"><img src="software%20logos/excel.svg" alt=""><span>Excel</span></div>
+            <div class="software-logo"><img src="software%20logos/google-sheets.svg" alt=""><span>Google Sheets</span></div>
+            <div class="software-logo"><img src="software%20logos/tableau.svg" alt=""><span>Tableau</span></div>
+            <div class="software-logo"><img src="software%20logos/aws.svg" alt=""><span>AWS</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pedigree" class="section pedigree-section" aria-labelledby="pedigree-title">
+      <div class="container pedigree-layout">
+        <div><span class="page-kicker">Practitioner pedigree</span><h2 class="section__title" id="pedigree-title">Learn from a practitioner who teaches.</h2><p>Nearly two decades of hands-on consulting, enterprise delivery, and classroom teaching brought directly into every session.</p></div>
+        <div class="pedigree-stats"><div><strong>18+</strong><span>years of experience</span></div><div><strong>10,000+</strong><span>professionals trained</span></div><div><strong>B.Tech<br>&amp; MBA</strong><span>engineering and finance</span></div></div>
+        <div class="pedigree-notes"><span>Visiting faculty · TISS Mumbai</span><span>Visiting faculty · SCMHRD Pune</span><span>Government and public health workshops</span></div>
       </div>
     </section>
 
@@ -179,7 +276,7 @@
           </div>
           <div class="dashboard-dialog__frame"><iframe id="dashboard-dialog-frame" title="Interactive dashboard" allowfullscreen loading="lazy"></iframe></div>
         </dialog>
-        <div class="built-cta"><a class="btn btn--primary" href="#contact">Need something custom like this built for your internal workflows?</a></div>
+        <div class="built-cta"><a class="btn btn--primary" href="#contact">Want to run a hands-on session like this with me? Let's talk</a></div>
       </div>
     </section>
 
@@ -192,9 +289,7 @@
           <h2 class="section__title" id="experience-title"></h2>
           <p class="section__intro" id="experience-intro"></p>
         </header>
-        <div class="trust-strip" id="trust-strip">
-          <!-- JS populates trust badges -->
-        </div>
+        <div class="experience-ticker" id="experience-ticker" role="region" aria-label="Professional experience highlights"></div>
         <div class="experience__body">
           <div class="experience__timeline" id="experience-timeline">
             <!-- JS populates timeline -->
@@ -229,8 +324,13 @@
         <div class="ideas__content" id="ideas-content">
           <!-- JS populates YouTube / articles -->
         </div>
+        <div class="ideas__training-cta"><p>Thinking about a workshop or session?</p><a class="btn btn--primary" href="#contact">Talk to me directly</a></div>
       </div>
     </section>
+
+    <section id="testimonials" class="section testimonials-section" aria-label="Learner testimonials">
+  <iframe class="testimonials-embed" src="students_testimonials.html" title="Student testimonials and Google reviews" loading="lazy"></iframe>
+</section>
 
     <!-- ==========================================
          CONTACT
@@ -240,6 +340,7 @@
         <header class="section__header reveal">
           <h2 class="section__title" id="contact-title"></h2>
           <p class="section__intro" id="contact-intro"></p>
+          <p class="contact__training-intro">Share your goals and preferred format — I'll personally get back to you to see how I can help.</p>
         </header>
         <div class="contact__content" id="contact-content">
           <!-- JS populates contact info, social links, Calendly CTA -->
@@ -247,6 +348,9 @@
       </div>
     </section>
 
+    <aside class="consulting-note" aria-label="Consulting enquiry">
+      <div class="container"><p>Need end-to-end project delivery rather than training?</p><a href="https://www.klaymatrix.com" target="_blank" rel="noopener noreferrer">Visit Klaymatrix Data Labs <span aria-hidden="true">↗</span></a></div>
+    </aside>
   </main>
 
   <!-- ============================================
@@ -263,6 +367,8 @@
   <!-- Scripts: Data first, then logic -->
   <script src="data/visualization-links.js"></script>
   <script src="data/content.js"></script>
+  <script src="js/client-logos.js"></script>
+  <script src="js/software-logos.js"></script>
   <script src="js/main.js"></script>
 
 </body>

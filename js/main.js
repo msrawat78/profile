@@ -41,7 +41,7 @@
     var filterButtons = document.querySelectorAll('.filter-chip');
     var status = document.getElementById('solution-finder-status');
     var filterTargets = document.querySelectorAll('.service-card, .training-card, .project-card');
-    var labels = { startup: 'startup founders', enterprise: 'enterprise leaders', technical: 'technical teams', ai: 'AI & automation', analytics: 'data analytics', training: 'corporate training' };
+    var labels = { startup: 'founders', enterprise: 'enterprise leaders', hr: 'HR / L&D leaders', technical: 'technical teams', advisory: 'advisory: fractional data leadership / one-week architecture audit', training: 'corporate training: AI bootcamps, workshops, and cohorts' };
 
     function applyFilters() {
       var visible = 0;
@@ -206,6 +206,7 @@
 
     setText('hero-title', heroData.title);
     setText('hero-name', heroData.name);
+    setText('hero-credentials', heroData.credentials);
     setText('hero-headline', heroData.headline);
     setText('hero-subtext', heroData.subtext);
 
@@ -269,7 +270,7 @@
       servicesData.items.forEach(function (item) {
         var card = createElement('div', 'service-card reveal', '');
         card.dataset.audiences = (item.audiences || []).join(' ');
-        card.dataset.solutions = (item.solutions || []).join(' ');
+        card.dataset.solutions = (item.solutions || []).concat(['advisory']).join(' ');
 
         var keywordsHtml = '';
         if (item.keywords) {
@@ -314,7 +315,7 @@
     if (gridContainer && trainingData.offerings) {
       trainingData.offerings.forEach(function (item) {
         var card = createElement('div', 'training-card reveal', '');
-        card.dataset.audiences = (item.audiences || ['startup', 'enterprise', 'technical']).join(' ');
+        card.dataset.audiences = (item.audiences || ['startup', 'enterprise', 'technical', 'hr']).join(' ');
         card.dataset.solutions = 'training';
         card.innerHTML =
           '<h3 class="training-card__title">' + escapeHtml(item.title) + '</h3>' +
@@ -324,6 +325,25 @@
             '<span>⏱️ ' + escapeHtml(item.duration) + '</span>' +
           '</div>';
         gridContainer.appendChild(card);
+      });
+    }
+
+    var institutionsContainer = document.getElementById('training-institutions');
+    if (institutionsContainer && trainingData.institutionalHighlights) {
+      institutionsContainer.appendChild(createElement('span', 'training__institutions-label', 'Training experience includes'));
+      trainingData.institutionalHighlights.forEach(function (institution) {
+        institutionsContainer.appendChild(createElement('span', 'training__institution', institution));
+      });
+    }
+
+    var pastTrainingGrid = document.getElementById('training-past-grid');
+    if (pastTrainingGrid && trainingData.pastTraining) {
+      trainingData.pastTraining.forEach(function (item, index) {
+        var figure = createElement('figure', 'training__past-item reveal', '');
+        figure.innerHTML =
+          '<img src="' + escapeAttr(item.image) + '" alt="' + escapeAttr(item.alt) + '" loading="lazy">' +
+          '<figcaption>Training photo ' + (index + 1) + '</figcaption>';
+        pastTrainingGrid.appendChild(figure);
       });
     }
   }
@@ -487,16 +507,14 @@
     setText('experience-title', expData.sectionTitle);
     setText('experience-intro', expData.sectionIntro);
 
-    // Trust strip
-    var trustContainer = document.getElementById('trust-strip');
-    if (trustContainer && expData.trustStrip) {
-      expData.trustStrip.forEach(function (item) {
-        var el = createElement('div', 'trust-item reveal', '');
-        el.innerHTML =
-          '<div class="trust-item__value">' + escapeHtml(item.value) + '</div>' +
-          '<div class="trust-item__label">' + escapeHtml(item.label) + '</div>';
-        trustContainer.appendChild(el);
-      });
+    // Continuous ticker for concise impact metrics
+    var ticker = document.getElementById('experience-ticker');
+    if (ticker && expData.tickerText) {
+      ticker.setAttribute('aria-label', expData.tickerText);
+      ticker.innerHTML = '<div class="experience-ticker__track" aria-hidden="true">' +
+        '<span class="experience-ticker__copy">' + escapeHtml(expData.tickerText) + '</span>' +
+        '<span class="experience-ticker__copy">' + escapeHtml(expData.tickerText) + '</span>' +
+        '</div>';
     }
 
     // Timeline

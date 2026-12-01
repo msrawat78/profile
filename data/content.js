@@ -29,14 +29,14 @@ window.SITE_DATA = {
   hero: {
     name: "Manvirender Singh Rawat",
     shortName: "Manu",
-    title: "Fractional CDO | Data & AI Transformation",
-    headline: "Turn Messy Data Into Trusted Decisions - Without the Agency Overhead.",
-    subtext: "Helping growing companies build automated BI infrastructure, scalable data pipelines, and production-ready AI workflows in weeks, not months. 18+ years of enterprise transformation experience and 10,000+ professionals trained.",
+    title: "MANVIRENDER SINGH RAWAT · DATA & AI PRACTITIONER & EDUCATOR",
+    headline: "I Teach Data & AI the Way I Build It in Practice.",
+    credentials: "MBA · B.Tech | 18+ Yrs Practitioner | 10,000+ Trained | Founder, Klaymatrix",
+    subtext: "Over 18 years in analytics consulting, enterprise data, and postgraduate teaching (TISS Mumbai, SCMHRD Pune, WHO/MoHFW) — bringing real workflows into live workshops.",
     availability: "Remote / Hybrid / Fractional / Full-time",
     ctaButtons: [
-      { label: "Book a 20-minute Strategy Call", link: "https://calendly.com/klaymatrix-support/30min", icon: "calendar",  style: "primary" },
-      { label: "Explore Training",     link: "#training",                                     icon: "education", style: "secondary" },
-      { label: "View Projects",        link: "#projects",                                     icon: "code",      style: "outline" },
+      { label: "Discuss a Session With Me", link: "#contact", icon: "calendar", style: "primary" },
+      { label: "How We Can Work Together", link: "#training", icon: "education", style: "outline" },
     ],
     // Photo / headshot — add path when available
     photo: "assets/images/profile-photo.jpg", // UPDATE: add your professional photo
@@ -48,14 +48,12 @@ window.SITE_DATA = {
   nav: {
     logo: "MSR",  // Short logo text (or path to logo image)
     links: [
-      { label: "Home",                 href: "#home" },
-      { label: "Services",            href: "#services" },
-      { label: "Training",            href: "#training" },
-      { label: "Projects",            href: "#projects" },
-      { label: "Built",               href: "#built" },
-      { label: "Experience",          href: "#experience" },
-      { label: "Ideas",               href: "#ideas" },
-      { label: "Contact",             href: "#contact" },
+      { label: "Training Areas", href: "#training" },
+      { label: "Who I Partner With", href: "#partners" },
+      { label: "How I Teach", href: "#approach" },
+      { label: "Live Demos", href: "#demos" },
+      { label: "Pedigree", href: "#pedigree" },
+      { label: "Contact", href: "#contact" },
     ],
   },
 
@@ -122,8 +120,8 @@ window.SITE_DATA = {
    * SECTION: TRAINING & WORKSHOPS
    * ---------------------------------------------------------- */
   training: {
-    sectionTitle: "Training & Workshops",
-    sectionIntro: "Practical, hands-on training designed for working professionals. No slides-only sessions — every workshop involves real data, real tools, and real problem-solving.",
+    sectionTitle: "Workshops & Programmes I Lead",
+    sectionIntro: "Practical sessions I personally design and deliver around real datasets, live tools, and actual workplace problems — never generic slide decks.",
     highlights: [
       "10,000+ professionals trained across corporate, academic, and government settings",
       "Visiting faculty at TISS Mumbai for 7+ years — Data Science curriculum for postgraduate cohorts",
@@ -134,36 +132,43 @@ window.SITE_DATA = {
     offerings: [
       {
         title: "Power BI & Business Intelligence",
-        description: "From fundamentals to DAX, data modeling, and enterprise dashboard design. Tailored for analysts and business teams.",
+        description: "I coach analysts and business teams on DAX, clean data modeling, and dashboards that drive decisions.",
         format: "Workshop / Bootcamp",
         duration: "1–5 days",
       },
       {
         title: "Python for Data Analysis",
-        description: "Hands-on Python programming with pandas, numpy, and visualization. Designed for professionals transitioning into analytics.",
+        description: "I guide career switchers and analysts through hands-on pandas, NumPy, and data visualization workflows.",
         format: "Bootcamp / Cohort",
         duration: "2–8 weeks",
       },
       {
         title: "Data Science & Machine Learning",
-        description: "Regression, classification, model evaluation, and real-world ML workflows. Emphasis on practical, job-ready skills.",
+        description: "I walk learners through regression, classification, evaluation, and practical ML workflows without fluff.",
         format: "Bootcamp / Cohort",
         duration: "4–12 weeks",
       },
       {
         title: "Applied AI & Prompt Engineering",
-        description: "LLM orchestration, API integration, chain-of-thought prompting, context memory, and tokenization. For teams building AI-enabled workflows.",
+        description: "I teach teams how to structure prompts, memory, and LLM APIs into reliable, real-world workflows.",
         format: "Workshop / Masterclass",
         duration: "1–3 days",
       },
       {
         title: "Analytics Strategy for Leaders",
-        description: "Data architecture audits, BI maturity assessment, building analytics teams, and defining KPI frameworks. For CXOs and senior managers.",
-        format: "Advisory Workshop",
+        description: "I advise leaders and managers on KPI design, data maturity, and building capable analytics teams.",
+        format: "Leadership Workshop",
         duration: "Half-day / Full-day",
       },
     ],
     institutions: ["TISS Mumbai", "SCMHRD Pune", "JIPMER Puducherry", "Various Corporate Clients"],
+    institutionalHighlights: ["TISS Mumbai", "SCMHRD Pune", "WHO / MoHFW"],
+    pastTraining: [
+      { image: "Past trainings/DSC_0049.JPG", alt: "Participants attending a past training session" },
+      { image: "Past trainings/IMG_1509.jpg", alt: "A past training session in progress" },
+      { image: "Past trainings/IMG_7653.JPG", alt: "Participants at a past training event" },
+      { image: "Past trainings/trng_4.jpg", alt: "A past workshop with participants" },
+    ],
   },
 
   /* ----------------------------------------------------------
@@ -254,7 +259,7 @@ window.SITE_DATA = {
    * ---------------------------------------------------------- */
   built: {
     sectionTitle: "Things I've Built",
-    sectionIntro: "Hands-on AI tools and interactive dashboards — some production, some prototypes. All built hands-on.",
+    sectionIntro: "Tools and prototypes I built myself to test ideas in practice — and bring straight into my workshops.",
     items: [
       {
         title: "AI Resume Builder",
@@ -432,20 +437,15 @@ window.SITE_DATA = {
       },
     ],
 
-    trustStrip: [
-      { label: "Years Experience", value: "18+" },
-      { label: "Professionals Trained", value: "10,000+" },
-      { label: "B.Tech & MBA", value: "✓" },
-      { label: "Published Reports", value: "UN & Govt. of India" },
-    ],
+    tickerText: "⚡ Fractional CDO and Director of Analytics  ·  🤝 Mentorship, Leadership training, workshops, bootcamps  ·  📈 10,000+ professionals trained  ·  🌐 UN and Govt. of India report contributor  ·  ⚙️ Built analytics functions end-to-end  ·  🚀 AI, BI, cloud, and enterprise transformation  ·  ⏳ 18+ years data and AI leadership",
   },
 
   /* ----------------------------------------------------------
    * SECTION: IDEAS & CONTENT
    * ---------------------------------------------------------- */
   ideas: {
-    sectionTitle: "Ideas & Content",
-    sectionIntro: "Sharing practical insights on data, analytics, and AI through video tutorials, demonstrations, and educational content.",
+    sectionTitle: "Videos & Tutorials",
+    sectionIntro: "Short walkthroughs and practical demos from my channel, Data Science with Manu.",
     youtube: {
       channelName: "Data Science with Manu",
       channelUrl: "https://youtube.com/@DatasciencewithManu",
@@ -481,6 +481,30 @@ window.SITE_DATA = {
           videoUrl: "https://youtu.be/_QE4mAaq2Uo?si=buUn6wJGCdFuVBCK",
           thumbnail: "https://img.youtube.com/vi/_QE4mAaq2Uo/hqdefault.jpg",
         },
+        {
+          title: "Video 6",
+          videoId: "ZFytH3X6jo8",
+          videoUrl: "https://youtu.be/ZFytH3X6jo8?si=qIWmK01SyIF0B3N1",
+          thumbnail: "https://img.youtube.com/vi/ZFytH3X6jo8/hqdefault.jpg",
+        },
+        {
+          title: "Video 7",
+          videoId: "gIzFjxrmkrM",
+          videoUrl: "https://youtu.be/gIzFjxrmkrM?si=IDjRuVgTPeGnZGYA",
+          thumbnail: "https://img.youtube.com/vi/gIzFjxrmkrM/hqdefault.jpg",
+        },
+        {
+          title: "Video 8",
+          videoId: "iUq0RgNmeBE",
+          videoUrl: "https://youtu.be/iUq0RgNmeBE?si=KW4GwUOUR6oeT_sv",
+          thumbnail: "https://img.youtube.com/vi/iUq0RgNmeBE/hqdefault.jpg",
+        },
+        {
+          title: "Video 9",
+          videoId: "0Az75NvkpPc",
+          videoUrl: "https://youtu.be/0Az75NvkpPc?si=H2qP-grZWDmCYrgV",
+          thumbnail: "https://img.youtube.com/vi/0Az75NvkpPc/hqdefault.jpg",
+        },
       ],
     },
     // Articles, blog posts, or other content
@@ -498,8 +522,8 @@ window.SITE_DATA = {
    * SECTION: CONTACT
    * ---------------------------------------------------------- */
   contact: {
-    sectionTitle: "Let's Talk",
-    sectionIntro: "Whether you need a fractional data leader, a hands-on consultant for a specific project, or a corporate trainer for your team — I'm happy to discuss.",
+    sectionTitle: "Start a conversation with me",
+    sectionIntro: "Share your goals and preferred format — I'll personally get back to you to see how I can help.",
     email: "msrawat78@gmail.com",
     phone: "+91-9971796261",  // Set to null if you don't want phone displayed on site
     calendly: "https://calendly.com/klaymatrix-support/30min",
