@@ -2048,27 +2048,6 @@ body { background: #fff; }
     padding: var(--space-md) var(--space-lg);
   }
 
-  /* Hero mobile */
-  .hero {
-    min-height: auto;
-    padding: 120px 0 var(--space-3xl);
-    background-position: 64% center;
-  }
-  .hero__container { justify-content: center; }
-  .hero__content { margin: 0; width: 100%; padding: var(--space-xl); background: rgba(24, 16, 61, .82); }
-  .hero__headline { font-size: clamp(1.8rem, 8vw, 2.5rem); }
-  .hero__name { font-size: var(--text-base); }
-  .hero__label { margin-bottom: var(--space-md); }
-
-  .hero__actions {
-    flex-direction: column;
-  }
-
-  .hero__actions .btn {
-    width: 100%;
-    justify-content: center;
-  }
-
   /* Grids mobile */
   .engagement-paths {
     grid-template-columns: 1fr;
